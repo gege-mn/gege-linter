@@ -6,6 +6,8 @@ import type { Catalog } from './index.js';
 export const fr: Catalog = {
   'mvs-context/misplaced':
     'MVS (U+180E) doit se trouver entre deux lettres mongoles (entre radical et suffixe, ou devant un a/e final séparé)',
+  'mvs-context/no-word':
+    '«\u00a0{suffix}\u00a0» est un suffixe, mais aucun mot ne précède immédiatement son MVS (U+180E)',
   'fvs-placement/start':
     'FVS{n} ({char}) est en début de texte — un sélecteur de variante doit suivre immédiatement la lettre mongole qu’il modifie',
   'fvs-placement/after-fvs':

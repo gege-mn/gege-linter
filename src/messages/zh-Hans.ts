@@ -5,6 +5,7 @@ import type { Catalog } from './index.js';
 export const zhHans: Catalog = {
   'mvs-context/misplaced':
     'MVS（U+180E）必须位于两个蒙古文字母之间（词干与后缀之间，或词干与分写的词末 a/e 之间）',
+  'mvs-context/no-word': '“{suffix}”是后缀，但其 MVS（U+180E）之前没有紧邻的词',
   'fvs-placement/start':
     'FVS{n}（{char}）位于文本开头——变体选择符必须紧跟在它所修饰的蒙古文字母之后',
   'fvs-placement/after-fvs':

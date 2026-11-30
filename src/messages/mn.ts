@@ -5,6 +5,7 @@ import type { Catalog } from './index.js';
 export const mn: Catalog = {
   'mvs-context/misplaced':
     'MVS (U+180E) хоёр монгол үсгийн хооронд байх ёстой (үндэс ба нөхцлийн хооронд, эсвэл орхиц хэлбэрийн а/э-гийн өмнө)',
+  'mvs-context/no-word': '«{suffix}» нөхцлийн MVS (U+180E)-ийн яг өмнө үг алга',
   'fvs-placement/start':
     'FVS{n} ({char}) бичвэрийн эхэнд байна — хувилбар сонгогч нь өөрийн өөрчлөх монгол үсгийн яг араас орох ёстой',
   'fvs-placement/after-fvs':

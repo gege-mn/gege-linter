@@ -55,7 +55,7 @@ describe('unknown-suffix', () => {
     expect(lint(`ᠳᠠᠷᠠᠭ${MVS}ᠠ${MVS}ᠨᠢ`, [unknownSuffix])).toHaveLength(0);
   });
 
-  it('stays silent where mvs-context owns the problem', () => {
+  it('stays silent on a bare connector, and on a suffix after Latin', () => {
     expect(lint(`${stem}${MVS}`, [unknownSuffix])).toHaveLength(0);
     expect(lint(`a${MVS}ᠤᠨ`, [unknownSuffix])).toHaveLength(0);
   });

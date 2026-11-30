@@ -15,6 +15,7 @@ export const messageSamples: Readonly<
   Record<MessageId, { rule: string; mode?: 'formal'; text: string }>
 > = {
   'mvs-context/misplaced': { rule: 'mvs-context', text: `ᠨᠡᠷ ${MVS}` },
+  'mvs-context/no-word': { rule: 'mvs-context', text: `ᠨᠡᠷ ${MVS}ᠤᠨ` },
   'fvs-placement/start': { rule: 'fvs-placement', text: `${FVS1}ᠨᠡᠷ` },
   'fvs-placement/after-fvs': { rule: 'fvs-placement', text: `ᠭ${FVS1}${FVS2}ᠠ` },
   'fvs-placement/after-char': { rule: 'fvs-placement', text: `ᠨᠡᠷ ${FVS1}` },

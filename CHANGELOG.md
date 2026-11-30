@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **`mvs-context` accepts MVS before a known suffix after anything** (owner's
+  ruling, 2026-11-30): Latin, Cyrillic, a bracket, a quotation mark, any
+  punctuation. These were GL0201 errors. MVS before anything else, a lone
+  separated a/e included, still needs a Mongolian letter or digit before it.
+- `unknown-suffix` offers its stray-FVS fix (GL0802) there too.
+
+### Added
+
+- **GL0202, an info with no fix**: MVS and a known suffix with nothing or only
+  whitespace before them. It was a GL0201 error, so text that failed on it
+  alone now passes; the word may be in the piece of text before.
+
 ## 0.13.0 — 2026-11-07
 
 ### Added

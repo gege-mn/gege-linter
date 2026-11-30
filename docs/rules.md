@@ -20,7 +20,9 @@ Tier 1 — pure sequence checks, no data files — ALL DONE (2026-07-23):
    with a mechanical fix, not an error**, because **no keyboard or IME emits
    MVS yet** (as of 2026-07). Real-world input stays NNBSP-joined for years,
    so erroring on it would flag essentially every honestly-typed document.
-2. `mvs-context` — DONE. MVS not between two Mongolian letters → error.
+2. `mvs-context` — DONE. MVS not between two Mongolian letters → error. Before
+   a known suffix it is never one, whatever precedes it (owner's ruling,
+   2026-11-30); nothing or whitespace before it → info (GL0202).
 3. `fvs-placement` — DONE. FVS1–4 (U+180B–180D, U+180F) not directly after
    a Mongolian letter (doubling fails the same test) → error.
 4. `no-pua` — DONE. U+E000–F8FF, contiguous runs grouped into one

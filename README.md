@@ -155,7 +155,8 @@ encoding), call `tungaamalToUnicode` without asking.
 
 | Rule | Code | Severity | What it flags |
 | --- | --- | --- | --- |
-| `mvs-context` | GL0201 | error | MVS not sitting between two Mongolian letters — structurally broken; fonts render a visible nominal glyph |
+| `mvs-context` | GL0201 | error | MVS neither between two Mongolian letters nor before a known suffix — structurally broken; fonts render a visible nominal glyph. Before a suffix the dictionary knows, anything may come first: Latin, Cyrillic, a digit, a bracket, punctuation |
+| `mvs-context` | GL0202 | info | MVS + a known suffix with nothing or only whitespace before it. A hint, with no fix: the word may be in the piece of text before |
 | `fvs-placement` | GL0301–03 | error | FVS1–4 not immediately after the Mongolian letter it modifies (a doubled FVS fails the same test) |
 | `no-pua` | GL0401 | error | Private Use Area code points — Menksoft-era glyph encoding, tofu everywhere else; contiguous runs report once |
 | `detached-suffix` | GL1201 | error | The habitual verbal ending ᠳᠠᠭ / ᠳᠡᠭ (-даг/-дэг) after a suffix connector (MVS or legacy NNBSP). It is always written attached to the stem; fix: delete the connector, and the MVS of a separated final a/e before it |

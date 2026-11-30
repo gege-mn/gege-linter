@@ -14,6 +14,7 @@ export const codes: Readonly<Record<MessageId, string>> = {
   'nnbsp-legacy/connector': 'GL0101',
   'nnbsp-legacy/particle': 'GL0102',
   'mvs-context/misplaced': 'GL0201',
+  'mvs-context/no-word': 'GL0202',
   'fvs-placement/start': 'GL0301',
   'fvs-placement/after-fvs': 'GL0302',
   'fvs-placement/after-char': 'GL0303',
