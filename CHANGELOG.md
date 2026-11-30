@@ -1,26 +1,31 @@
 # Changelog
 
-## Unreleased
+## 0.14.0 — 2026-11-30
 
 ### Changed
 
 - **`mvs-context` accepts MVS before a known suffix after anything** (owner's
-  ruling, 2026-11-30): Latin, Cyrillic, a bracket, a quotation mark, any
-  punctuation. These were GL0201 errors. MVS before anything else, a lone
-  separated a/e included, still needs a Mongolian letter or digit before it.
-- GL0201 says the rule as it now is, in all four languages.
-- `unknown-suffix` offers its stray-FVS fix (GL0802) there too.
+  ruling, 2026-11-30): a Latin or Cyrillic word, a number, a closed bracket or
+  quotation mark, any punctuation. After most of these it was a GL0201 error.
+  MVS before anything else, a lone separated a/e included, still needs a
+  Mongolian letter or digit before it.
+- **GL0202, an info with no fix**: MVS and a known suffix with nothing,
+  whitespace or an opening bracket or quotation mark before them. It was a
+  GL0201 error, so text that failed on it alone now passes; the word may be in
+  the piece of text before.
+- **GL0201 has new wording** in all four languages, saying the rule as it now
+  is: "MVS (U+180E) goes before a known suffix, or before the separated a/e of
+  a Mongolian word".
+- `unknown-suffix` offers its stray-FVS fix (GL0802) after any of these too.
 
 ### Added
 
-- **GL0202, an info with no fix**: MVS and a known suffix with nothing,
-  whitespace or an opening bracket before them. It was a GL0201 error, so text that failed on it
-  alone now passes; the word may be in the piece of text before.
-- **`space-before-suffix` hints after a Latin word, a number or a closed
-  bracket or quotation mark** (GL1302, info, no fix; owner's ruling,
-  2026-11-30). Not after addresses, handles, file names, list markers,
-  smileys or an unmatched bracket; not on one-letter suffixes after Latin; not
-  in text mostly in Latin script.
+- **`space-before-suffix` hints at a plain space before a suffix after a Latin
+  word, a number, or a closed bracket or quotation mark** (GL1302, info, no
+  fix; owner's ruling, 2026-11-30). Not after addresses, handles, file names,
+  list markers, smileys or an unmatched bracket; not on one-letter suffixes
+  after Latin or a bracket around it, nor on ᠳᠠᠭᠠᠨ, ᠳᠠᠬᠢ and ᠳᠤᠭᠠᠷ after those
+  or a number; not in text mostly in Latin script.
 
 ## 0.13.0 — 2026-11-07
 
