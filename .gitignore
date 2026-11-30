@@ -3,7 +3,4 @@ dist/
 *.tsbuildinfo
 .tmp
 
-# Bun is local-only on one Mac; CI/servers install from the committed pnpm/npm lockfile.
-bun.lock
-bun.lockb
 .DS_Store

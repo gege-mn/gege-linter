@@ -1,6 +1,6 @@
 /*
  * Lints live bichig pages and prints what the rules find, for a person to read before a
- * release. Not a test: the pages change. Run: bun run build && bun run real-pages
+ * release. Not a test: the pages change. Run: pnpm run build && pnpm run real-pages
  */
 import { applyFixes, lint } from '../dist/index.js';
 

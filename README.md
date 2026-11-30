@@ -65,7 +65,7 @@ used by millions. gege-linter encodes the current model (Unicode 16+,
 ### CLI
 
 ```sh
-pnpm dlx @gege-mn/gege-linter file.txt        # lint (or: npx @gege-mn/gege-linter)
+pnpx @gege-mn/gege-linter file.txt            # lint
 gege-linter --fix file.txt                    # apply mechanical fixes in place
 gege-linter --json file.txt                   # machine-readable output
 cat file.txt | gege-linter --fix - > out.txt  # stdin; fixed text on stdout
@@ -241,8 +241,8 @@ CLI). Both live in the
 alongside the source-verified knowledge base they distil:
 
 ```sh
-npx skills add gege-mn/mongol-bichig          # pick interactively
-npx skills add gege-mn/mongol-bichig --all    # both
+pnpx skills add gege-mn/mongol-bichig         # pick interactively
+pnpx skills add gege-mn/mongol-bichig --all   # both
 ```
 
 That repository is also where the deep reference documentation lives —
