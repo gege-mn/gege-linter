@@ -22,7 +22,8 @@ Tier 1 — pure sequence checks, no data files — ALL DONE (2026-07-23):
    so erroring on it would flag essentially every honestly-typed document.
 2. `mvs-context` — DONE. MVS not between two Mongolian letters → error. Before
    a known suffix it is never one, whatever precedes it (owner's ruling,
-   2026-11-30); nothing or whitespace before it → info (GL0202).
+   2026-11-30); nothing, whitespace or an opening bracket
+   before it → info (GL0202).
 3. `fvs-placement` — DONE. FVS1–4 (U+180B–180D, U+180F) not directly after
    a Mongolian letter (doubling fails the same test) → error.
 4. `no-pua` — DONE. U+E000–F8FF, contiguous runs grouped into one
@@ -106,6 +107,10 @@ Tier 2 — data-driven (the data lives in `@gege-mn/mongol-bichig`):
    only after MVS; after NNBSP, `nnbsp-legacy` already corrects the connector
    over a span *inside* this one, and two fixes overlapping the same code
    points would corrupt `applyFixes`.
+   After a Latin word, a number or a closed bracket it is an info with no fix
+   (owner's ruling, 2026-11-30); `src/suffix-host.ts` says what counts. On
+   mixed text measured that day: 2.1 hints per 1,000 words on wikibilig pages,
+   0.2 on a help site, 0.06 on English docs about suffixes.
 9. `fvs-unregistered` — DONE (2026-11-06, GL15). An FVS after a Hudum letter
    (U+1820–1842, U+1878) that selects no Hudum form → **warning, no fix**.
    Decided by mongol-bichig 0.3.1's `fvsStatus`, which reads

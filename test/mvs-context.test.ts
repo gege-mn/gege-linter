@@ -28,13 +28,23 @@ describe('mvs-context', () => {
 
 // Owner's ruling, 2026-11-30: MVS before a known suffix is never an error.
 describe('mvs-context / a known suffix after something else', () => {
-  it.each(['Nuruu', 'Нуруу', 'Wi-Fi 6', '2026', '᠑᠐', ')', '»', '"', '᠂', '》', '%', '😀'])(
-    'accepts every dictionary suffix after %s',
-    (before) => {
-      for (const s of suffixes)
-        expect(lint(`${before}${MVS}${s.sequence}`), s.translit).toEqual([]);
-    },
-  );
+  it.each([
+    'Nuruu',
+    'Нуруу',
+    'Wi-Fi 6',
+    '2026',
+    '᠑᠐',
+    ')',
+    '»',
+    'Nuruu"',
+    '“Nuruu”',
+    '᠂',
+    '》',
+    '%',
+    '😀',
+  ])('accepts every dictionary suffix after %s', (before) => {
+    for (const s of suffixes) expect(lint(`${before}${MVS}${s.sequence}`), s.translit).toEqual([]);
+  });
 
   it('accepts a stack, the ᠯᠤᠭ\u180Eᠠ entry, and a suffix with a word or mark after it', () => {
     expect(lint(`Nuruu${MVS}ᠲᠠᠢ${MVS}ᠪᠠᠨ`)).toEqual([]);
@@ -42,8 +52,22 @@ describe('mvs-context / a known suffix after something else', () => {
     expect(lint(`(Nuruu)${MVS}ᠶᠢᠨ ᠨᠣᠮ᠂`)).toEqual([]);
   });
 
-  it('hints, without a fix, where nothing or only whitespace precedes', () => {
-    for (const before of ['', ' ', 'ᠨᠡᠷ ', 'Nuruu ', 'ᠨᠡᠷ\n', '\t', '\u3000', '\u00A0', NNBSP]) {
+  it('hints, without a fix, where nothing, whitespace or an opening bracket precedes', () => {
+    for (const before of [
+      '',
+      ' ',
+      'ᠨᠡᠷ ',
+      'Nuruu ',
+      'ᠨᠡᠷ\n',
+      '\t',
+      '\u3000',
+      '\u00A0',
+      NNBSP,
+      '«',
+      'ᠨᠡᠷ (',
+      '"',
+      'Nuruu "',
+    ]) {
       const ds = lint(`${before}${MVS}ᠤᠨ`);
       const i = [...before].length;
       expect(ds, JSON.stringify(before)).toMatchObject([

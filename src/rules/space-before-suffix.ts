@@ -1,6 +1,7 @@
 import { cp, FVS, isMongolLetter, MVS, prevBaseCp } from '../chars.js';
 import { suffixes } from '../data/suffixes.js';
 import { msg } from '../messages/index.js';
+import { inLatinProse, suffixHostAt } from '../suffix-host.js';
 import type { Diagnostic, Rule } from '../types.js';
 
 // Particles and ᠬᠢ/ᠬᠢᠨ also stand as words in ordinary text, so a space before
@@ -31,6 +32,9 @@ const HOMOGRAPHS = new Set([
   'daγan',
 ]);
 
+// After a space oftener words than suffixes, where no stem's harmony speaks for the suffix.
+const NOT_AFTER_OTHERS = new Set(['daγan', 'daqi', 'duγar']);
+
 const entries = suffixes
   .filter((entry) => ALWAYS_JOINED.has(entry.translit) || !STANDALONE.has(entry.category))
   .map((entry) => ({ entry, seq: [...entry.sequence] }));
@@ -39,6 +43,11 @@ const entries = suffixes
  * A suffix after a plain U+0020 instead of a connector. No font shows the
  * difference, and the linter's other rules only ever look at connectors. The
  * words `spaceParticles` lists are not in the dictionary, so they never match.
+ *
+ * After a Latin word, a number or a closed bracket (`suffixHostAt`) it is only
+ * ever a hint with no fix (owner's ruling, 2026-11-30): nothing there says
+ * whether a suffix or a word is meant. The one-letter suffixes are left out
+ * after other scripts, where texts name the letters.
  */
 export const spaceBeforeSuffix: Rule = {
   name: 'space-before-suffix',
@@ -46,7 +55,9 @@ export const spaceBeforeSuffix: Rule = {
     const out: Diagnostic[] = [];
     const cps = [...text];
     for (let i = 1; i < cps.length; i++) {
-      if (cps[i] !== ' ' || !isMongolLetter(prevBaseCp(cps, i))) continue;
+      if (cps[i] !== ' ') continue;
+      const host = isMongolLetter(prevBaseCp(cps, i)) ? 'word' : suffixHostAt(cps, i);
+      if (host === undefined) continue;
       const found = entries.find(({ seq }) => {
         let j = i + 1;
         const skipFvs = () => {
@@ -73,8 +84,12 @@ export const spaceBeforeSuffix: Rule = {
       while (FVS.has(cps[end] ?? '')) end++;
       const { sequence, cyrillic, translit } = found.entry;
       const data = { suffix: sequence, cyrillic };
+      const bare = host !== 'word' && host !== 'quoted';
+      if (bare && NOT_AFTER_OTHERS.has(translit)) continue;
+      if (bare && host !== 'number' && found.seq.length === 1) continue;
+      if (host !== 'word' && inLatinProse(cps, i)) continue;
       out.push(
-        HOMOGRAPHS.has(translit)
+        host !== 'word' || HOMOGRAPHS.has(translit)
           ? {
               rule: 'space-before-suffix',
               severity: 'info',

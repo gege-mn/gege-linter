@@ -4,8 +4,8 @@ import type { Catalog } from './index.js';
 // scripts/build-messages-review.mjs — change a term there and here together.
 export const mn: Catalog = {
   'mvs-context/misplaced':
-    'MVS (U+180E) хоёр монгол үсгийн хооронд байх ёстой (үндэс ба нөхцлийн хооронд, эсвэл орхиц хэлбэрийн а/э-гийн өмнө)',
-  'mvs-context/no-word': '«{suffix}» нөхцлийн MVS (U+180E)-ийн яг өмнө үг алга',
+    'MVS (U+180E) нөхцлийн өмнө, эсвэл монгол үгийн орхиц хэлбэрийн а/э-гийн өмнө орно',
+  'mvs-context/no-word': 'MVS (U+180E)-ээр холбосон «{suffix}» нөхцлийн өмнө үг алга',
   'fvs-placement/start':
     'FVS{n} ({char}) бичвэрийн эхэнд байна — хувилбар сонгогч нь өөрийн өөрчлөх монгол үсгийн яг араас орох ёстой',
   'fvs-placement/after-fvs':

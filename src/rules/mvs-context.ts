@@ -1,5 +1,6 @@
 import { cp, isDigit, isMongolLetter, MVS, prevBaseCp } from '../chars.js';
 import { msg } from '../messages/index.js';
+import { startsWord } from '../suffix-host.js';
 import type { Diagnostic, Rule } from '../types.js';
 import { suffixAt } from './unknown-suffix.js';
 
@@ -8,9 +9,10 @@ import { suffixAt } from './unknown-suffix.js';
  *
  * Before a suffix the dictionary knows it is never an error, whatever precedes
  * it: Latin, Cyrillic, a bracket, a quotation mark (owner's ruling,
- * 2026-11-30). With nothing or whitespace before it the suffix has no word, an
- * info and not an error because `text` may be a fragment whose word is in the
- * piece before. A separated a/e is not in the dictionary and needs its letter.
+ * 2026-11-30). With nothing, whitespace or an opening bracket before it the
+ * suffix has no word, an info and not an error because `text` may be a fragment
+ * whose word is in the piece before. A separated a/e is not in the dictionary
+ * and needs its letter.
  *
  * Anywhere else it is structurally broken, and fonts render a visible nominal
  * glyph by design. The left context looks through FVS (a stem may end in an
@@ -27,8 +29,7 @@ export const mvsContext: Rule = {
       const base = prevBaseCp(cps, i);
       if ((isMongolLetter(base) || isDigit(base)) && isMongolLetter(cp(cps[i + 1]))) continue;
       const found = suffixAt(cps, i + 1);
-      const bare = base < 0 || /\s/u.test(String.fromCodePoint(base));
-      if (found !== undefined && !bare) continue;
+      if (found !== undefined && base >= 0 && !startsWord(cps, i)) continue;
       out.push({
         rule: 'mvs-context',
         ...(found === undefined

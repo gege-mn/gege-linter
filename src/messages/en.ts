@@ -6,7 +6,7 @@
  */
 export const en = {
   'mvs-context/misplaced':
-    'MVS (U+180E) must sit between two Mongolian letters (stem–suffix, or a separated final a/e)',
+    'MVS (U+180E) goes before a known suffix, or before the separated a/e of a Mongolian word',
   'mvs-context/no-word': '‘{suffix}’ is a suffix, but no word directly precedes its MVS (U+180E)',
   'fvs-placement/start':
     'FVS{n} ({char}) starts the text — a variation selector must immediately follow the Mongolian letter it modifies',

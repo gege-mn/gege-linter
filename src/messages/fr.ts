@@ -5,7 +5,7 @@ import type { Catalog } from './index.js';
 // linter exists to flag. Block names are the Unicode French charts' own.
 export const fr: Catalog = {
   'mvs-context/misplaced':
-    'MVS (U+180E) doit se trouver entre deux lettres mongoles (entre radical et suffixe, ou devant un a/e final séparé)',
+    'MVS (U+180E) se place devant un suffixe connu, ou devant le a/e final séparé d’un mot mongol',
   'mvs-context/no-word':
     '«\u00a0{suffix}\u00a0» est un suffixe, mais aucun mot ne précède immédiatement son MVS (U+180E)',
   'fvs-placement/start':
