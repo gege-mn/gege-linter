@@ -25,6 +25,14 @@ describe('unknown-suffix', () => {
     expect(d?.fix).toBeUndefined();
   });
 
+  it('knows the plural nar and no ner, and leaves the noun ner-e', () => {
+    expect(lint(`${stem}${MVS}ᠨᠠᠷ`, [unknownSuffix])).toHaveLength(0);
+    expect(lint(`${stem}${MVS}ᠨᠡᠷ`)).toMatchObject([
+      { rule: 'unknown-suffix', severity: 'warning' },
+    ]);
+    expect(lint(`${stem} ᠨᠡᠷ${MVS}ᠡ`)).toHaveLength(0);
+  });
+
   it('rejects a dictionary prefix when letters continue past it', () => {
     // ᠤᠨ + ᠠ: the run is ᠤᠨᠠ, which is not an entry — ᠤᠨ must not match.
     expect(lint(`${stem}${MVS}ᠤᠨᠠ`, [unknownSuffix])).toMatchObject([{ start: 4, end: 7 }]);

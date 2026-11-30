@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.15.0 — 2026-12-01
+
+### Changed
+
+- **MVS before `ner` is an unknown suffix** (GL0801, a warning with no fix):
+  mongol-bichig 0.5.0 has no such plural, as нар has one form, `nar`, after
+  feminine words too (owner's ruling, 2026-12-01). A plain space before `ner`
+  no longer gets GL1301, whose fix joined it. The noun `ner-e` is unchanged.
+- `@gege-mn/mongol-bichig` is `^0.5.0`.
+
 ## 0.14.0 — 2026-11-30
 
 ### Changed

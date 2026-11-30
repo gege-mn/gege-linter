@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@gege-mn/mongol-bichig':
-        specifier: ^0.4.0
-        version: 0.4.0
+        specifier: ^0.5.0
+        version: 0.5.0
     devDependencies:
       '@biomejs/biome':
         specifier: ^2.5.1
@@ -93,8 +93,8 @@ packages:
   '@emnapi/wasi-threads@1.2.2':
     resolution: {integrity: sha512-c95qOXkHdydNKhscBTebqEC1CVAZpyqOfVfBzQ1qgzyl3gfeldUjIggDbIZgDKsHLgnsM+igH7TJ/eAasaVuMA==}
 
-  '@gege-mn/mongol-bichig@0.4.0':
-    resolution: {integrity: sha512-lfw57HZ7ZHcsw0EPQipCrKBkwgpwt0QnHOhyKdFWO4mEZl4OYwMVkwG7R0GAlkBr6c+xm0YpPDHZK49UENgGAg==}
+  '@gege-mn/mongol-bichig@0.5.0':
+    resolution: {integrity: sha512-0p83wEnz5n3PZcxkkhprqa9/mHow8i473ASwoIjJMtKW/0IS6I3eGvJedA7pZFZy4zcvtjILQzOc/eG1D7v2mw==}
     engines: {node: '>=18'}
 
   '@jridgewell/sourcemap-codec@1.5.5':
@@ -579,7 +579,7 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
-  '@gege-mn/mongol-bichig@0.4.0': {}
+  '@gege-mn/mongol-bichig@0.5.0': {}
 
   '@jridgewell/sourcemap-codec@1.5.5': {}
 
